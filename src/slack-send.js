@@ -7,6 +7,50 @@ const markup = require('markup-js');
 const { createWebClient } = require('./web-client');
 
 const authors = {
+  cucupac: {
+    id: 'U09L0AV3VEY',
+    name: 'Adam',
+  },
+  'n-xlkt': {
+    id: 'U09HDCHTRN2',
+    name: 'AJ',
+  },
+  alexanderattar: {
+    id: 'U0AKXFHPN5Q',
+    name: 'Alexander',
+  },
+  agonzalez1106: {
+    id: 'U04535W2NDU',
+    name: 'Angel',
+  },
+  amorenopaz12: {
+    id: 'U07UQNY00VB',
+    name: 'Alejandro',
+  },
+  'christian-unevenlabs': {
+    id: 'U09F6T7MJBV',
+    name: 'Christian',
+  },
+  clemsos: {
+    id: 'U08KE5SN98F',
+    name: 'Clement',
+  },
+  coco306: {
+    id: 'U0A9Z91HHU3',
+    name: 'Coco',
+  },
+  fortoon21: {
+    id: 'U0ADU6X9GKE',
+    name: 'Conner',
+  },
+  'cozy-hn': {
+    id: 'U0ADU6WL2UU',
+    name: 'Cozy',
+  },
+  'uneven-dan': {
+    id: 'U0ARQUMJ3UP',
+    name: 'Dan',
+  },
   d3or: {
     id: 'U04S33SE7G8',
     name: 'Deor',
@@ -19,21 +63,117 @@ const authors = {
     id: 'U04NS0VMWNN',
     name: 'Filipe',
   },
+  lljxx1: {
+    id: 'U04DG6LUMGT',
+    name: 'Fun',
+  },
   georgeroman: {
     id: 'U03MA663BA6',
     name: 'George',
+  },
+  GiselleNessi: {
+    id: 'U09PY55B04E',
+    name: 'Giselle',
   },
   ipeleg: {
     id: 'U03MCJ37NLU',
     name: 'Idan',
   },
+  Frizellle: {
+    id: 'U07HN9M3SMS',
+    name: 'Jacob',
+  },
+  JadenDurnford: {
+    id: 'U047W32LWH2',
+    name: 'Jaden',
+  },
+  jmaier6: {
+    id: 'U03MNRB62TT',
+    name: 'Jason',
+  },
+  '0xTxbi': {
+    id: 'U08LGTESJ2U',
+    name: 'Joseph',
+  },
+  julien51: {
+    id: 'U08LGTET97S',
+    name: 'Julien',
+  },
+  juliusrelay: {
+    id: 'U0AAJQ5QXR7',
+    name: 'Julius',
+  },
+  lingzizheng: {
+    id: 'U03M3HQQ6RL',
+    name: 'Lingzi',
+  },
+  matirelay: {
+    id: 'U0AMZ5WEHK8',
+    name: 'Matias',
+  },
+  maxbayuk: {
+    id: 'U085NTXKNJ3',
+    name: 'Max',
+  },
+  lunarmayor: {
+    id: 'U03M78F9S3X',
+    name: 'Michael',
+  },
   nofir: {
     id: 'U03M3HRPV70',
     name: 'Ofir',
   },
+  silverbackc: {
+    id: 'U0ARXUY0X2L',
+    name: 'Nabil',
+  },
+  pedromcunha: {
+    id: 'U03M3HR1TAA',
+    name: 'Pedro',
+  },
+  PeterPython: {
+    id: 'U08S76QDY0N',
+    name: 'Peter Roth',
+  },
+  ptrwtts: {
+    id: 'U03LVHW6NK1',
+    name: 'Peter Watt',
+  },
+  'relay-renee': {
+    id: 'U0AS4AMERV4',
+    name: 'Renee',
+  },
+  rorygeoghegan: {
+    id: 'U03M768Q0G5',
+    name: 'Rory',
+  },
+  torpsquatch: {
+    id: 'U09TWBVTY4E',
+    name: 'Sean',
+  },
+  SianMorton: {
+    id: 'U08FP3TQ0CU',
+    name: 'Sian',
+  },
+  'ted-palmer': {
+    id: 'U046R30U4PP',
+    name: 'Ted',
+  },
   tv3636: {
     id: 'U04H7HTDEH1',
     name: 'Tom',
+  },
+  Tonix517: {
+    id: 'U0A0DBERDEJ',
+    name: 'Tony',
+  },
+  warengonzaga: {
+    id: 'U08PFPL3E56',
+    name: 'Waren',
+  },
+  arcticfloyd1984: {
+    id: 'U07NP8QKHHN',
+    name: 'Yashasvi',
   },
 }
 
@@ -60,11 +200,9 @@ module.exports = async function slackSend(core) {
         payload = payload.replaceAll(`<status-${s}-status>`, status[s]);
       }
       for (const a in authors) {
-        if (notify_user) {
-          payload = payload.replaceAll(`<author-${a}-author>`, `<@${authors[a].id}>`);
-        } else {
-          payload = payload.replaceAll(`<author-${a}-author>`, `${authors[a].name}`);
-        }
+        const { id, name } = authors[a];
+        const replacement = (notify_user && id) ? `<@${id}>` : name;
+        payload = payload.replaceAll(`<author-${a}-author>`, replacement);
       }
       try {
         // confirm it is valid json
